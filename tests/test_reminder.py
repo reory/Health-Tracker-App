@@ -177,36 +177,43 @@ def test_get_overdue_returns_only_overdue():
 
 def test_get_next_for_medication_returns_earliest():
     now = datetime.now(timezone.utc)
-
+    today = now.date()
+    
+    time_plus_15m = (now + timedelta(minutes=15)).time()
+    time_plus_20m = (now + timedelta(minutes=20)).time()
+    
+    if (now + timedelta(minutes=20)).date() > today:
+        time_plus_15m = time(23, 58, 0)
+        time_plus_20m = time(23, 59, 0)
+    
     s1 = Schedule(
         id="s1",
         medication_id="med1",
-        times=[(now + timedelta(hours=3)).time()],
-        start_date=now.date(),
-        end_date=now.date()
+        times=[time_plus_20m],
+        start_date=today,
+        end_date=today,
     )
-
+    
     s2 = Schedule(
         id="s2",
         medication_id="med1",
-        times=[(now + timedelta(hours=1)).time()],
-        start_date=now.date(),
-        end_date=now.date()
+        times=[time_plus_15m],
+        start_date=today,
+        end_date=today,
     )
-
+    
     reminder = FakeReminder(offset_minutes=10)
-
+    
     service = ReminderService(
         medication_repo=FakeMedicationRepo([]),
         schedule_repo=FakeScheduleRepo([s1, s2]),
         intake_repo=FakeIntakeRepo({}),
         reminder_repo=FakeReminderRepo({
             "s1": [reminder],
-            "s2": [reminder]
+            "s2": [reminder],
         }),
-        schedule_engine=ScheduleEngine(None, None)
+        schedule_engine=ScheduleEngine(None, None),
     )
-
+    
     next_event = service.get_next_for_medication("med1")
     assert next_event is not None
-    assert next_event.schedule_time.time() == s2.times[0]

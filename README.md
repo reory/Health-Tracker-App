@@ -160,14 +160,15 @@ python main.py
 
 Planned enhancements and future improvements:
 
+- [ ] Add theme customisation (colour palettes)
+- [ ] Add data export/import (JSON or CSV) 
 - [ ] Add medication refill reminders  
-- [ ] Add data export/import (JSON or CSV)
+- [ ] Add charts for intake history
 - [ ] Add Analytics Integration (In Development): Utilizing Matplotlib and Numpy 
       for health trend visualization
-- [ ] Add charts for intake history  
+- [ ] Realistic Demo Data Generation (Faker)
+- [ ] Add multi‑user profiles
 - [ ] Add cloud sync or optional online backup  
-- [ ] Add multi‑user profiles - Using FAKER.
-- [ ] Add theme customisation (colour palettes)  
 - [ ] Add optional biometric lock (Windows Hello / Touch ID)
 
 </details>

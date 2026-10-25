@@ -1,8 +1,5 @@
 from datetime import datetime, timedelta
 
-# Used to annotate functions returning a listof items.
-from typing import list
-
 # Import Data.
 from data.reminder_repository import ReminderRepository
 from data.schedule_repository import ScheduleRepository
