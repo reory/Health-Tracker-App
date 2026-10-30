@@ -12,33 +12,67 @@ The architecture follows a clean separation of concerns with repositories, valid
 
 ---
 
-# ⭐ Features
+## 🕵🏼 The Problem
 
-## 💊 Medication Management
+Managing medications, appointments, and daily health
+routines can become difficult when information is spread
+across calendars, notebooks, spreadsheets, and reminder apps.
+
+Missed doses and forgotten appointments can have
+serious consequences.
+
+## ✅ The Solution
+
+Health Tracker provides a single desktop application
+for managing medications, schedules, appointments,
+reminders, and health records.
+
+The application combines automated reminders,
+data validation, and analytics to help users stay
+organized and informed.
+
+---
+
+## 📑 Table of Contents
+
+- [Features](#-features)
+- [Screenshots](#dashboard)
+- [Architecture Overview](#-ui-layer-flet-views)
+- [Project Structure](#-installation)
+- [Installation](#-installation)
+- [Roadmap](#️-roadmap-features)
+- [Testing](#run-the-the-test-suite)
+- [Contributions](#-contributions)
+
+---
+
+## ⭐ Features
+
+### 💊 Medication Management
 - Add, edit, and view medications  
 - Dosage tracking  
 - Notes and status indicators  
 
-## ⏰ Scheduling and Reminders
+### ⏰ Scheduling and Reminders
 - Daily and weekly schedules  
 - Custom reminder offsets  
 - Automated reminder event generation  
 - Background scheduler thread  
 - UI notifications via Flet’s SnackBars  
 
-## 📅 Appointments
+### 📅 Appointments
 - Create and manage appointments  
 - Notes, location, date, and time  
 
-## 📈 Intake Logs
+### 📈 Intake Logs
 - Track when medication was taken  
 - Validation to ensure data integrity  
 
-## 👤 User Profile
+### 👤 User Profile
 - Basic user information  
 - Editable profile screen  
 
-## ⚙️ Settings
+### ⚙️ Settings
 - Toggle notifications  
 - App preferences  
 
@@ -80,7 +114,6 @@ The architecture follows a clean separation of concerns with repositories, valid
 </details>
 
 ---
-
 
 <details>
   <summary>🧱 Architecture Overview</summary>
@@ -132,22 +165,25 @@ health_app/
 
 ---
 
-# 🚀 Installation
+## 🚀 Installation
 
-## 1. Clone the repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/reory/Health-Tracker-App.git
+
 python -m venv venv
+
 # windows
 venv\Scripts\activate
+
 # mac/linux
 source venv/bin/activate
 ```
 
 ---
 
-# Run the App
+## 🧑🏽‍💻 Run the App
 ```bash
 pip install -r requirements.txt
 python main.py
@@ -155,11 +191,19 @@ python main.py
 
 ---
 
-<details>
-  <summary>🗺 Roadmap</summary>
 
-Planned enhancements and future improvements:
 
+---
+
+## 🧪 Pytest
+### Run the the Test Suite
+```bash
+pytest
+```
+
+---
+
+## 🛣️ Roadmap Features
 - [ ] Add theme customisation (colour palettes)
 - [ ] Add data export/import (JSON or CSV) 
 - [ ] Add medication refill reminders  
@@ -171,27 +215,13 @@ Planned enhancements and future improvements:
 - [ ] Add cloud sync or optional online backup  
 - [ ] Add optional biometric lock (Windows Hello / Touch ID)
 
-</details>
-
----
-<details>
-  <summary>🧪 Test File</summary>
-
-A stripped‑down test file (test.py) is included for isolating UI behaviour.
-# Run the the Test Suite
-```bash
-pytest
-```
-
-</details>
-
 ---
 
-# 🤝 Contributions
+## 🤝 Contributions
 Contributions are welcome as always.
 
 ---
 
-# 👤 Author — Roy Peters
+## 👤 Author — Roy Peters
 Enjoy architecting clean, maintainable Python applications with clarity and purpose for everyone. [Click here for contact details 😁](https://www.linkedin.com/in/roy-p-74980b382/)
 
