@@ -1,4 +1,5 @@
 import flet as ft
+
 from ui_types.typed_page import TypedPage
 
 
@@ -80,7 +81,7 @@ def medications_view(page: TypedPage) -> ft.View:
         return [
             medication_card(
                 med,
-                lambda e, m=med: page.show_edit_medication(m.id) #type:ignore
+                lambda e, m=med: page.show_edit_medication(m.id)
             )
             for med in meds
         ]   
@@ -94,7 +95,7 @@ def medications_view(page: TypedPage) -> ft.View:
                 bgcolor=ft.Colors.GREEN,
                 leading=ft.IconButton(
                     icon=ft.Icons.ARROW_BACK,
-                    on_click=lambda _: page.show_dashboard(), #type:ignore
+                    on_click=lambda _: page.show_dashboard(),
                 ),
             ),
 
@@ -129,7 +130,7 @@ def medications_view(page: TypedPage) -> ft.View:
                             icon=ft.Icons.ADD,
                             autofocus=True,
                             bgcolor=ft.Colors.GREEN,
-                            on_click=lambda e: page.show_add_medication(), #type:ignore
+                            on_click=lambda e: page.show_add_medication(),
                         ),
                     ],
                     spacing=20,

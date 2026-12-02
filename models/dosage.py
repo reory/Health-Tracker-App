@@ -16,24 +16,24 @@ class Dosage:
     form: str | None = None
 
     def __str__(self) -> str:
-        """Serialize dosage to a simple string format."""
+        """Serialise dosage to a simple string format."""
 
         if self.form:
             # Include form when present.
             return f"{self.amount}|{self.unit}|{self.form}"
-        # fallback: serialize amount + unit only.
+        # fallback: serialise amount + unit only.
         return f"{self.amount}|{self.unit}"
     
 
     
     @staticmethod
-    def from_string(value: str) -> Optional ["Dosage"]:
-        """Deserialize dosage from the stored string format."""
+    def from_string(value: str | None) -> Optional ["Dosage"]:
+        """Deserialise dosage from the stored string format."""
 
         if not value:
             return None # No dasage stored nothing to parse.
         
-        # Split the serialized dosage string into components.
+        # Split the serialised dosage string into components.
         parts = value.split("|") 
         # First part = numeric amount
         amount = float(parts[0])

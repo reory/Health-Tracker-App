@@ -1,4 +1,3 @@
-# 8.1.25.
 import flet as ft
 
 # Import Data.
@@ -37,14 +36,14 @@ def main(page: TypedPage):
     page.title = "Health Tracker"
     page.theme_mode = ft.ThemeMode.LIGHT
 
-    # Window width and height of the app.(customizable)
+    # Window width and height of the app.(customisable)
     page.window_width = 500
     page.window_height = 500
 
-    # Initialize database (all repos created inside)
+    # Initialise database (all repos created inside)
     page.db = Database() 
 
-    # Initialize services - business logic layer.
+    # Initialise services - business logic layer.
     schedule_service = ScheduleService(
         reminder_repo=page.db.reminders,
         schedule_repo=page.db.schedules 

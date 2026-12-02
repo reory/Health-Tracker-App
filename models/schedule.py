@@ -13,7 +13,7 @@ class Schedule:
     medication_id: str = ""
     # Time of day the dose should be taken. anytime the user sets.
     times: list[time] = field(default_factory=list)
-    # Daily, weekly, customizable
+    # Daily, weekly, customisable
     frequency: str = "daily" 
     # Days of the week the dosage should be taken. (0=mon 6=sun) 
     days_of_week: list[int] = field(default_factory=list)

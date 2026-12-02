@@ -1,11 +1,11 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
-from data.intake_log_repository import IntakeLogRepository
+from data.intake_log_repository import IntakeLogRepositoryProtocol
 
 # Import Data.
-from data.medication_repository import MedicationRepository
-from data.reminder_repository import ReminderRepository
-from data.schedule_repository import ScheduleRepository
+from data.medication_repository import MedicationRepositoryProtocol
+from data.reminder_repository import ReminderRepositoryProtocol
+from data.schedule_repository import ScheduleRepositoryProtocol
 
 # Import Models.
 from models.reminder_event import ReminderEvent
@@ -22,10 +22,10 @@ class ReminderService:
 
     def __init__(
         self,
-        medication_repo: MedicationRepository,
-        schedule_repo: ScheduleRepository,
-        intake_repo: IntakeLogRepository,
-        reminder_repo: ReminderRepository,
+        medication_repo: MedicationRepositoryProtocol,
+        schedule_repo: ScheduleRepositoryProtocol,
+        intake_repo: IntakeLogRepositoryProtocol,
+        reminder_repo: ReminderRepositoryProtocol,
         schedule_engine: ScheduleEngine,
     ):  # Wire up medication, schedule, intake, reminders and scheduling engine.
         self.medication_repo = medication_repo
@@ -42,7 +42,16 @@ class ReminderService:
         schedules = self.schedule_repo.get_all()
 
         for schedule in schedules:
-            reminders = self.reminder_repo.get_by_schedule(schedule.id)
+            medication = self.medication_repo.get_by_id(
+                schedule.medication_id
+            )
+
+            if not medication.is_active:
+                continue
+
+            reminders = self.reminder_repo.get_by_schedule(
+                schedule.id
+            )
 
             # If no reminder settings exist, skip
             if not reminders:
@@ -67,7 +76,7 @@ class ReminderService:
                     )
 
                     # Determine overdue
-                    now = datetime.now(timezone.utc)
+                    now = datetime.now(UTC)
                     overdue = (scheduled_time < now) and not taken
 
                     events.append(
@@ -97,7 +106,7 @@ class ReminderService:
     def get_upcoming(self) -> list[ReminderEvent]:
         """Return reminders whose reminder_time is in the future."""
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         return [
             e
             for e in self.generate_events()
@@ -110,7 +119,7 @@ class ReminderService:
         has passed but scheduled_time has not.
         """
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         return [
             e
             for e in self.generate_events()

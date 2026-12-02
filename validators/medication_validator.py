@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 # Import Models.
 from models.medication import Medication
@@ -46,11 +46,11 @@ class MedicationValidator:
         """Ensure the dosage values is present and acceptable."""
 
         # Dosage must be provided (e.g., '10mg', '2 tablets').
-        if not med.dosage or not med.dosage.strip():#type:ignore
+        if not med.dosage or not med.dosage.strip():
             raise MedicationValidationError("Dosage cannot be empty.")
 
         # Optional: enforce a reasonable length limit.
-        if len(med.dosage) > 50: #type:ignore
+        if len(med.dosage) > 50:
             raise MedicationValidationError("Dosage text is too long.")
 
     @staticmethod
@@ -62,7 +62,7 @@ class MedicationValidator:
             raise MedicationValidationError("Notes must be a string.")
 
         # Optional: enforce a reasonable length limit.
-        if med.notes and len(med.notes) > 500: #type:ignore
+        if med.notes and len(med.notes) > 500:
             raise MedicationValidationError("Notes are too long.")
 
     @staticmethod
@@ -82,5 +82,5 @@ class MedicationValidator:
             raise MedicationValidationError("created_at must be a datetime object.")
 
         # Optional: prevent future timestamps.
-        if med.created_at > datetime.now(timezone.utc):
+        if med.created_at > datetime.now(UTC):
             raise MedicationValidationError("created_at cannot be in the future.")

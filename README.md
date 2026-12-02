@@ -1,6 +1,6 @@
-# Health Tracker App
+# 🏥 Health Tracker App
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Platform](https://img.shields.io/badge/Platform-Flet-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Last Commit](https://img.shields.io/github/last-commit/reory/Health-Tracker-App?cacheSeconds=60)
@@ -12,7 +12,25 @@ The architecture follows a clean separation of concerns with repositories, valid
 
 ---
 
-## 🕵🏼 The Problem
+## 📑 Table of Contents
+
+- [Why Was This Built](#-why-was-this-built)
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Architecture Overview](#-ui-layer-flet-views)
+- [Project Structure](#-project-structure)
+- [Installation](#-installation)
+- [Run The App](#-run-the-app)
+- [Testing](#run-the-the-test-suite)
+- [Roadmap Features](#️-roadmap-features)
+- [Contributions](#-contributions)
+- [Author](#-author--roy-peters)
+
+---
+
+## 🧠 Why Was This Built?
+
+### 🕵🏼 The Problem
 
 Managing medications, appointments, and daily health
 routines can become difficult when information is spread
@@ -21,7 +39,7 @@ across calendars, notebooks, spreadsheets, and reminder apps.
 Missed doses and forgotten appointments can have
 serious consequences.
 
-## ✅ The Solution
+### ✅ The Solution
 
 Health Tracker provides a single desktop application
 for managing medications, schedules, appointments,
@@ -30,19 +48,6 @@ reminders, and health records.
 The application combines automated reminders,
 data validation, and analytics to help users stay
 organized and informed.
-
----
-
-## 📑 Table of Contents
-
-- [Features](#-features)
-- [Screenshots](#dashboard)
-- [Architecture Overview](#-ui-layer-flet-views)
-- [Project Structure](#-installation)
-- [Installation](#-installation)
-- [Roadmap](#️-roadmap-features)
-- [Testing](#run-the-the-test-suite)
-- [Contributions](#-contributions)
 
 ---
 
@@ -78,8 +83,10 @@ organized and informed.
 
 ---
 
+## 📸 Screenshots
+
 <details>
-  <summary>📸 Screenshots</summary>
+	<summary></summary>
 
 ## Dashboard
 ![Dashboard](screenshots/dashboard.png)
@@ -115,8 +122,10 @@ organized and informed.
 
 ---
 
+## 🏗️ Architecture Overview
+
 <details>
-  <summary>🧱 Architecture Overview</summary>
+	<summary>click here</summary>
 
 The project is structured into clear, maintainable layers.
 
@@ -145,10 +154,12 @@ The project is structured into clear, maintainable layers.
 
 ---
 
-<details>
-  <summary>📂 Project Structure</summary>
+## 📂 Project Structure
 
-```
+<details>
+	<summary>click here</summary>
+
+```plaintext
 health_app/
 │
 ├── data/
@@ -171,53 +182,64 @@ health_app/
 
 ```bash
 git clone https://github.com/reory/Health-Tracker-App.git
+cd Health_Tracker_App
+```
 
-python -m venv venv
+### Install UV
 
+```bash
+pip install uv
+```
+
+### Create the environment and install dependencies
+
+```bash
+uv sync
+```
+
+### Activate the virtual environment
+
+```bash
 # windows
-venv\Scripts\activate
+.venv\Scripts\activate
 
 # mac/linux
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 ---
 
 ## 🧑🏽‍💻 Run the App
+
 ```bash
-pip install -r requirements.txt
-python main.py
+uv run python main.py
 ```
 
 ---
 
+## 🧪 Run the the Test Suite
 
-
----
-
-## 🧪 Pytest
-### Run the the Test Suite
 ```bash
-pytest
+uv run pytest
 ```
 
 ---
 
 ## 🛣️ Roadmap Features
+
+- [ ] Realistic Demo Data Generation (Faker)
 - [ ] Add theme customisation (colour palettes)
+- [ ] Add charts for intake history
+- [ ] Add Analytics Integration: Utilizing Matplotlib and Numpy
 - [ ] Add data export/import (JSON or CSV) 
 - [ ] Add medication refill reminders  
-- [ ] Add charts for intake history
-- [ ] Add Analytics Integration (In Development): Utilizing Matplotlib and Numpy 
-      for health trend visualization
-- [ ] Realistic Demo Data Generation (Faker)
 - [ ] Add multi‑user profiles
-- [ ] Add cloud sync or optional online backup  
-- [ ] Add optional biometric lock (Windows Hello / Touch ID)
+- [ ] Add cloud sync or optional online backup
 
 ---
 
 ## 🤝 Contributions
+
 Contributions are welcome as always.
 
 ---

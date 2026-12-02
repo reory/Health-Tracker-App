@@ -1,4 +1,4 @@
-from datetime import date, datetime, time, timezone
+from datetime import UTC, date, datetime, time
 
 import flet as ft
 
@@ -17,7 +17,7 @@ def edit_schedule_view(page, med_id: str) -> ft.View:
     times_str = ", ".join(t.strftime("%H:%M") for t in sched.times) if sched else "" 
     days_str = ", ".join(str(d) for d in (sched.days_of_week if sched else [])) 
     frequency_str = sched.frequency if sched else "daily" 
-    start_str = sched.start_date.isoformat() if sched else datetime.now(timezone.utc).date().isoformat() 
+    start_str = sched.start_date.isoformat() if sched else datetime.now(UTC).date().isoformat() 
     end_str = sched.end_date.isoformat() if (sched and sched.end_date) else "" 
 
     times_field = ft.TextField(label="Times (HH:MM, comma-separated)", value=times_str) 
@@ -54,7 +54,7 @@ def edit_schedule_view(page, med_id: str) -> ft.View:
         start_dt = (
             date.fromisoformat(start_raw) 
             if start_raw 
-            else datetime.now(timezone.utc).date()
+            else datetime.now(UTC).date()
         )
 
         end_raw = (end_date_field.value or "").strip()
@@ -70,7 +70,7 @@ def edit_schedule_view(page, med_id: str) -> ft.View:
             start_date=start_dt,
             end_date=end_dt,
             is_active=active_switch.value,
-            created_at=sched.created_at if sched else datetime.datetime.now(datetime.timezone.utc),
+            created_at=sched.created_at if sched else datetime.now(UTC),
         )
     
         # Save or update the schedule.

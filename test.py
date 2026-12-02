@@ -2,6 +2,7 @@
 # Stripped-down version to isolate UI behaviour.
 
 import flet as ft
+
 from data.database import Database
 from ui_types.typed_page import TypedPage
 
@@ -48,7 +49,9 @@ def medications_view(page: TypedPage) -> ft.View:
     )
 
 
-def main(page: ft.Page):
+def main(page: TypedPage):
+    """Load and display the medications view for testing."""
+
     print(">>> TEST FILE IS RUNNING")
 
     # Upgrade the Flet page object to your custom class

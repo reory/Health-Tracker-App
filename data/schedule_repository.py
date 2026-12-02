@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-# Handles serializing and loading data in JSON format.
+# Handles serialising and loading data in JSON format.
 import json
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Protocol
 
 # Import Data.
@@ -215,7 +215,7 @@ class ScheduleRepository(ScheduleRepositoryProtocol):
                 (medication_id,),
             )
             conn.commit()
-        except sqlite3.error as e:
+        except sqlite3.Error as e:
             raise DatabaseError(
                 f"Failed to delete schedules for medication {medication_id}: {e}"
             ) from e
@@ -229,7 +229,7 @@ class ScheduleRepository(ScheduleRepositoryProtocol):
         raw_times =json.loads(row["times"]) or []
         times = [
             datetime.strptime(t, "%H:%M")
-            .replace(tzinfo=timezone.utc)
+            .replace(tzinfo=UTC)
             .time()
             for t in raw_times
         ]

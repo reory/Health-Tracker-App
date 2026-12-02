@@ -1,7 +1,7 @@
 # Used to generate stable, unique IDs for models and records.
 import uuid
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 @dataclass
@@ -11,20 +11,20 @@ class BaseModel:
     # Generate a unique ID for every model instance using UUID4.
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
     # Store the creation and updated timestamps as a timezone UTC datetime.
-    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
-    updated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
     def to_dict(self):
-        """Serialize this model into  a dict for JSON/storage."""
+        """Serialise this model into  a dict for JSON/storage."""
 
         # Create a copy of the instance dictionary(best practices for dataclass)
         data = self.__dict__.copy()
 
-        # Convert datetime fields to ISO strings for serialization.
+        # Convert datetime fields to ISO strings for serialisation.
         for key, value in data.items():
             if isinstance(value, datetime):
                 data[key] = value.isoformat()
-        # Return the full serialized dictionary.
+        # Return the full serialised dictionary.
         return data
 
     @classmethod
@@ -33,7 +33,7 @@ class BaseModel:
 
         # Convert ISO strings back to a readable datetime (format).
         parsed = data.copy()
-        # Loop through the datetime fields expected in serialized form.
+        # Loop through the datetime fields expected in serialised form.
         for key in ("created_at", "updated_at"):
             # If the field exists and is stored as a string(isoformat).
             if key in parsed and isinstance(parsed[key], str):
@@ -51,4 +51,4 @@ class BaseModel:
         # Update the "updated_at" timestamp to the current UTC time.
         # Repositories or services can call this function.
         # This ensures whenever the model is modified tracking is accurate.
-        self.updated_at = datetime.now(timezone.utc)
+        self.updated_at = datetime.now(UTC)

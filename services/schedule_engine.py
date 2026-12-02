@@ -1,8 +1,8 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 # Import Data.
-from data.medication_repository import MedicationRepository
-from data.schedule_repository import ScheduleRepository
+from data.medication_repository import MedicationRepositoryProtocol
+from data.schedule_repository import ScheduleRepositoryProtocol
 from models.medication import Medication
 
 # Import Models.
@@ -14,7 +14,7 @@ class ScheduleEngine:
     detecting overdue doses and providing a timeline data for the UI."""
 
     def __init__(
-        self, medication_repo: MedicationRepository, schedule_repo: ScheduleRepository
+        self, medication_repo: MedicationRepositoryProtocol, schedule_repo: ScheduleRepositoryProtocol
     ):
         """Provides access to medication and schedule storage layers."""
 
@@ -38,17 +38,17 @@ class ScheduleEngine:
         while current <= end:
             for dt in schedule.times:
                 # Ensure combined datetime explicitly includes UTC timezone
-                dose_dt = datetime.combine(current, dt, tzinfo=timezone.utc)
+                dose_dt = datetime.combine(current, dt, tzinfo=UTC)
                 dose_times.append(dose_dt)
             current += timedelta(days=1)
 
         return sorted(dose_times)
 
-    def get_next_dose(self, medication_id: int) -> datetime | None:
+    def get_next_dose(self, medication_id: str) -> datetime | None:
         """Returns the next upcoming dose datetime for a given medication."""
 
         schedules = self.schedule_repo.get_by_medication(str(medication_id))
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         upcoming = []
 
@@ -63,7 +63,7 @@ class ScheduleEngine:
     def get_today_schedule(self) -> list[tuple[Medication, datetime]]:
         """Returns a list of all doses scheduled for today."""
 
-        today = datetime.now(timezone.utc).date()
+        today = datetime.now(UTC).date()
         results = []
 
         medications = self.medication_repo.get_all()
@@ -85,7 +85,7 @@ class ScheduleEngine:
     def get_overdue_doses(self) -> list[tuple]:
         """Returns a list of doses that should have occurred already."""
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         results = []
 
         medications = self.medication_repo.get_all()

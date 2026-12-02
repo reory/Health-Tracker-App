@@ -1,5 +1,6 @@
-from datetime import datetime, time, timedelta, timezone
+from datetime import UTC, datetime, time, timedelta
 
+from models.medication import Medication
 from models.reminder_event import ReminderEvent
 from models.schedule import Schedule
 from services.reminders import ReminderService
@@ -10,12 +11,16 @@ from services.schedule_engine import ScheduleEngine
 # -------------------------
 
 class FakeReminder:
+    """Provide a mock reminder configuration for testing."""
+
     def __init__(self, offset_minutes, enabled=True):
         self.reminder_offset_minutes = offset_minutes
         self.enabled = enabled
 
 
 class FakeIntakeLog:
+    """Provide a mock medication intake record."""
+
     def __init__(self, scheduled_time):
         self.scheduled_time = scheduled_time
 
@@ -25,38 +30,133 @@ class FakeIntakeLog:
 # -------------------------
 
 class FakeMedicationRepo:
+    """Provide a mock medication repository."""
+
     def __init__(self, meds):
         self._meds = meds
 
+    def add(self, medication):
+        """Add a mock medication."""
+        self._meds.append(medication)
+        return medication
+
     def get_all(self):
+        """Return all mock medications."""
         return self._meds
+
+    def get_by_id(self, medication_id):
+        """Return the matching mock medication."""
+        for med in self._meds:
+            if med.id == medication_id:
+                return med
+
+        raise KeyError(medication_id)
+
+    def update(self, medication):
+        """Update a mock medication."""
+        return medication
+
+    def delete(self, medication_id):
+        """Delete a mock medication."""
+        self._meds = [
+            med for med in self._meds
+            if med.id != medication_id
+        ]
 
 
 class FakeScheduleRepo:
+    """Provide a mock schedule repository."""
+
     def __init__(self, schedules):
         self._schedules = schedules
+
+    def add(self, schedule):
+        return schedule
 
     def get_all(self):
         return self._schedules
 
-    def get_by_medication(self, med_id):
-        return [s for s in self._schedules if s.medication_id == med_id]
+    def get_by_id(self, schedule_id):
+        raise KeyError(schedule_id)
+
+    def get_by_medication(self, medication_id):
+        return [
+            schedule
+            for schedule in self._schedules
+            if schedule.medication_id == medication_id
+        ]
+
+    def update(self, schedule):
+        return schedule
+
+    def delete(self, schedule_id):
+        return None
+
+    def delete_by_medication(self, medication_id):
+        return None
 
 
 class FakeReminderRepo:
+    """Provide a mock reminder repository."""
+
     def __init__(self, reminders_by_schedule):
         self._data = reminders_by_schedule
+
+    def add(self, reminder):
+        return reminder
+
+    def update(self, reminder):
+        return reminder
+
+    def delete(self, reminder_id):
+        return None
+
+    def get_by_id(self, reminder_id):
+        raise KeyError(reminder_id)
+
+    def get_all(self):
+        reminders = []
+
+        for reminder_list in self._data.values():
+            reminders.extend(reminder_list)
+
+        return reminders
 
     def get_by_schedule(self, schedule_id):
         return self._data.get(schedule_id, [])
 
+    def get_by_medication(self, medication_id):
+        return []
+
 
 class FakeIntakeRepo:
+    """Provide a mock intake repository."""
+
     def __init__(self, logs_by_med):
         self._data = logs_by_med
 
-    def get_by_medication(self, med_id):
-        return self._data.get(med_id, [])
+    def add(self, log):
+        return log
+
+    def update(self, log):
+        return log
+
+    def delete(self, log_id):
+        return None
+
+    def get_by_id(self, log_id):
+        raise KeyError(log_id)
+
+    def get_all(self):
+        logs = []
+
+        for log_list in self._data.values():
+            logs.extend(log_list)
+
+        return logs
+
+    def get_by_medication(self, medication_id):
+        return self._data.get(medication_id, [])
 
 
 # -------------------------
@@ -64,7 +164,9 @@ class FakeIntakeRepo:
 # -------------------------
 
 def test_generate_events_creates_reminder_event():
-    now = datetime.now(timezone.utc)
+    """Verify reminder events are generated for scheduled doses."""
+
+    now = datetime.now(UTC)
     scheduled_time = (now + timedelta(hours=2)).time()
     today_utc = now.date()
 
@@ -78,12 +180,21 @@ def test_generate_events_creates_reminder_event():
 
     reminder = FakeReminder(offset_minutes=30)
 
+    med = Medication(
+        id="med1",
+        name="Test Medication",
+        dosage="10mg",
+    )
+
     service = ReminderService(
-        medication_repo=FakeMedicationRepo([]),
+        medication_repo=FakeMedicationRepo([med]),
         schedule_repo=FakeScheduleRepo([schedule]),
         intake_repo=FakeIntakeRepo({}),
         reminder_repo=FakeReminderRepo({"sched1": [reminder]}),
-        schedule_engine=ScheduleEngine(None, None)
+        schedule_engine=ScheduleEngine(
+            FakeMedicationRepo([]),
+            FakeScheduleRepo([]),
+        )
     )
 
     events = service.generate_events()
@@ -97,7 +208,9 @@ def test_generate_events_creates_reminder_event():
 
 
 def test_disabled_reminder_is_skipped():
-    today_utc = datetime.now(timezone.utc).date()
+    """Verify disabled reminders do not generate events."""
+
+    today_utc = datetime.now(UTC).date()
     schedule = Schedule(
         id="sched1",
         medication_id="med1",
@@ -108,20 +221,31 @@ def test_disabled_reminder_is_skipped():
 
     reminder = FakeReminder(offset_minutes=15, enabled=False)
 
+    med = Medication(
+        id="med1",
+        name="Test Medication",
+        dosage="10mg",
+    )
+
     service = ReminderService(
-        medication_repo=FakeMedicationRepo([]),
+        medication_repo=FakeMedicationRepo([med]),
         schedule_repo=FakeScheduleRepo([schedule]),
         intake_repo=FakeIntakeRepo({}),
         reminder_repo=FakeReminderRepo({"sched1": [reminder]}),
-        schedule_engine=ScheduleEngine(None, None)
+        schedule_engine=ScheduleEngine(
+            FakeMedicationRepo([]),
+            FakeScheduleRepo([]),
+        )
     )
 
     assert service.generate_events() == []
 
 
 def test_taken_dose_is_marked_taken():
-    today_utc = datetime.now(timezone.utc).date()
-    scheduled_dt = datetime.combine(today_utc, time(8, 0), tzinfo=timezone.utc)
+    """Verify completed doses are marked as taken."""
+
+    today_utc = datetime.now(UTC).date()
+    scheduled_dt = datetime.combine(today_utc, time(8, 0), tzinfo=UTC)
 
     schedule = Schedule(
         id="sched1",
@@ -131,15 +255,24 @@ def test_taken_dose_is_marked_taken():
         end_date=today_utc
     )
 
+    med = Medication(
+        id="med1",
+        name="Test Medication",
+        dosage="10mg",
+    )
+
     reminder = FakeReminder(offset_minutes=10)
     intake_log = FakeIntakeLog(scheduled_dt)
 
     service = ReminderService(
-        medication_repo=FakeMedicationRepo([]),
+        medication_repo=FakeMedicationRepo([med]),
         schedule_repo=FakeScheduleRepo([schedule]),
         intake_repo=FakeIntakeRepo({"med1": [intake_log]}),
         reminder_repo=FakeReminderRepo({"sched1": [reminder]}),
-        schedule_engine=ScheduleEngine(None, None)
+        schedule_engine=ScheduleEngine(
+            FakeMedicationRepo([]),
+            FakeScheduleRepo([]),
+        )
     )
 
     event = service.generate_events()[0]
@@ -148,7 +281,9 @@ def test_taken_dose_is_marked_taken():
 
 
 def test_get_overdue_returns_only_overdue():
-    now_utc = datetime.now(timezone.utc)
+    """Verify only overdue reminder events are returned."""
+
+    now_utc = datetime.now(UTC)
     past_time = (now_utc - timedelta(hours=2)).time()
     today_utc = now_utc.date()
 
@@ -160,14 +295,23 @@ def test_get_overdue_returns_only_overdue():
         end_date=today_utc
     )
 
+    med = Medication(
+        id="med1",
+        name="Test Medication",
+        dosage="10mg",
+    )
+
     reminder = FakeReminder(offset_minutes=5)
 
     service = ReminderService(
-        medication_repo=FakeMedicationRepo([]),
+        medication_repo=FakeMedicationRepo([med]),
         schedule_repo=FakeScheduleRepo([schedule]),
         intake_repo=FakeIntakeRepo({}),
         reminder_repo=FakeReminderRepo({"sched1": [reminder]}),
-        schedule_engine=ScheduleEngine(None, None)
+        schedule_engine=ScheduleEngine(
+            FakeMedicationRepo([]),
+            FakeScheduleRepo([]),
+        )
     )
 
     overdue = service.get_overdue()
@@ -176,7 +320,9 @@ def test_get_overdue_returns_only_overdue():
 
 
 def test_get_next_for_medication_returns_earliest():
-    now = datetime.now(timezone.utc)
+    """Verify the earliest upcoming event is returned for a medication."""
+
+    now = datetime.now(UTC)
     today = now.date()
     
     time_plus_15m = (now + timedelta(minutes=15)).time()
@@ -203,16 +349,25 @@ def test_get_next_for_medication_returns_earliest():
     )
     
     reminder = FakeReminder(offset_minutes=10)
-    
+
+    med = Medication(
+        id="med1",
+        name="Test Medication",
+        dosage="10mg",
+    )
+
     service = ReminderService(
-        medication_repo=FakeMedicationRepo([]),
+        medication_repo=FakeMedicationRepo([med]),
         schedule_repo=FakeScheduleRepo([s1, s2]),
         intake_repo=FakeIntakeRepo({}),
         reminder_repo=FakeReminderRepo({
             "s1": [reminder],
             "s2": [reminder],
         }),
-        schedule_engine=ScheduleEngine(None, None),
+        schedule_engine=ScheduleEngine(
+            FakeMedicationRepo([]),
+            FakeScheduleRepo([]),
+        ),
     )
     
     next_event = service.get_next_for_medication("med1")

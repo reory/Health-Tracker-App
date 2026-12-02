@@ -38,7 +38,7 @@ class ScheduleValidator:
             raise ScheduleValidationError("Schedule must include at least one time of day.")
         
         # Ensures every entry in the list is a proper datetime.time object.
-        # Protects against user bugs or incorrect deserialization.
+        # Protects against user bugs or incorrect deserialisation.
         for t in schedule.times:
             if not isinstance(t, time):
                 raise ScheduleValidationError(f"Invalid time object: {t}")

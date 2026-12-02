@@ -42,7 +42,7 @@ def settings_view(page: Any) -> ft.View:
                 ),
             ),
             ft.Column([
-                ft.Text("Customize your experience", size=18, weight=ft.FontWeight.BOLD),
+                ft.Text("Customise your experience", size=18, weight=ft.FontWeight.BOLD),
                 ft.Switch(label="Dark Mode", value=False, on_change=toggle_theme),
                 ft.Switch(label="Enable Notifications", value=True, on_change=toggle_notifications),
                 ft.Divider(),

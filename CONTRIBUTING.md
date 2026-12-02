@@ -1,178 +1,322 @@
-# Contributing to the Health Tracker App
+# Contributing to Health Tracker
 
-Thank you for your interest in contributing to the **Health Tracker** application.  
-This project is built with **Python**, **Flet**, and a clean layered architecture designed for clarity, maintainability, and future scalability.  
-Contributions of all kinds are welcome — bug fixes, new features, documentation, refactoring, and architectural improvements.
+Thank you for your interest in contributing to **Health Tracker**.
 
----
+Health Tracker is a desktop application built with **Python**, **Flet**, **SQLite**, and a layered architecture designed for maintainability, scalability, and clarity.
 
-## 🧱 Project Architecture Overview
+Contributions of all kinds are welcome, including:
 
-### UI Layer (Flet Views)  
-**Location:** `screens/`
-
-- Each screen is a pure function returning an `ft.View`.  
-- Navigation is handled via callbacks attached to the `TypedPage` object.  
-- UI should remain thin — no business logic.
-
-### TypedPage  
-**Location:** `ui_types/typed_page.py`
-
-- A subclass of `ft.Page` that exposes dynamic attributes (repos, services, navigation).  
-- Screens rely on these attributes instead of global state.
-
-### Services Layer  
-**Location:** `services/`
-
-- Contains business logic: scheduling, reminders, notifications, schedule engine, background scheduler.  
-- Services must remain UI‑agnostic except `NotificationService`, which interacts with Flet’s snackbar.
-
-### Repositories Layer  
-**Location:** `data/`
-
-- Handles all database operations.  
-- Each repository is responsible for CRUD operations on a specific model.
-
-### Models + Validators  
-**Location:** `models/` and `validators/`
-
-- Models represent domain entities.  
-- Validators enforce correctness before saving/updating.
+- Bug fixes
+- New features
+- Refactoring
+- Documentation improvements
+- Testing enhancements
+- Accessibility and usability improvements
 
 ---
 
-## 🛠️ How to Contribute
+## 🚀 Getting Started
 
-### 1. Fork the repository  
-Clone your fork locally:
+### Fork and Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/Health-Tracker-App.git
 cd Health-Tracker-App
 ```
 
-### 2. Create a feature branch
+### Install UV
 
 ```bash
-git checkout -b feature/add-medication-filters
+pip install uv
 ```
 
-### 3. Follow the project’s architecture
-
-- UI → Screens only  
-- Logic → Services  
-- Data → Repositories  
-- Validation → Validators  
-- No circular imports  
-- No business logic inside UI components  
-
-### 4. Run the app locally
+### Create the Environment and Install Dependencies
 
 ```bash
-python main.py
+uv sync
 ```
 
-### 5. Write clean, typed, documented code
-
-- Use type hints everywhere  
-- Keep functions small and intentional  
-- Add inline comments when logic is non‑obvious  
-- Follow existing naming conventions  
-- Avoid introducing global state  
-
-### 6. Add or update tests  
-If you add logic to services or validators, include tests where possible.
-
-### 7. Commit with clear messages
+### Activate the Virtual Environment
 
 ```bash
-git commit -m "Add schedule validation for duplicate times"
+# Windows
+.venv\Scripts\activate
+
+# Linux / macOS
+source .venv/bin/activate
 ```
-
-### 8. Push and open a Pull Request
-
-```bash
-git push origin feature/add-medication-filters
-```
-
-Then open a PR on GitHub with:
-
-- A clear description  
-- Screenshots (if UI changes)  
-- Notes on architectural decisions  
 
 ---
 
-## 🧪 Code Style & Quality
+## 🧑🏽‍💻 Running the Application
 
-### Python
+Launch the application:
 
-- Use type hints everywhere  
-- Keep functions pure where possible  
-- Avoid side effects in services unless intentional  
-- Prefer dependency injection (as used in `main()`)  
-
-### Flet UI
-
-- Views must be deterministic functions  
-- Avoid storing state inside UI components  
-- Use `page.update()` sparingly and intentionally  
-- Keep navigation callbacks on `TypedPage`  
-
-### Database
-
-- Never access SQLite directly from UI  
-- Use repositories only  
-- Ensure validators run before saving  
+```bash
+uv run python main.py
+```
 
 ---
 
-## 🧩 Adding New Screens
+## 🧪 Testing
 
-When adding a new screen:
+Run the test suite:
 
-1. Create a file in `screens/`  
-2. Write a function returning an `ft.View`  
-3. Accept `page: TypedPage` as the only argument  
-4. Use `page.\<repo\>` and `page.\<service\>` for data  
-5. Register navigation in `main()` if needed  
+```bash
+uv run pytest
+```
+
+Please ensure tests and linting pass before opening a Pull Request.
 
 ---
 
-## 🔔 Adding New Services
+## 🧱 Project Architecture Overview
+
+Health Tracker follows a layered architecture designed to keep responsibilities clearly separated.
+
+### 🎨 UI Layer (Flet Views)
+
+**Location:** `screens/`
+
+Responsibilities:
+
+- Rendering user interfaces
+- User interactions
+- Navigation callbacks
+
+Guidelines:
+
+- Each screen should return an `ft.View`
+- Keep UI code focused on presentation
+- Avoid business logic inside views
+
+---
+
+### 📦 TypedPage
+
+**Location:** `ui_types/typed_page.py`
+
+A custom `ft.Page` implementation that exposes:
+
+- Repositories
+- Services
+- Navigation callbacks
+- Shared application state
+
+Screens should access dependencies through the `TypedPage` object rather than global variables.
+
+---
+
+### 🔧 Services Layer
+
+**Location:** `services/`
+
+Responsibilities:
+
+- Scheduling logic
+- Reminder generation
+- Notification handling
+- Analytics and processing logic
+
+Guidelines:
+
+- Services should remain UI-agnostic where possible
+- Prefer dependency injection
+- Keep business logic out of repositories and views
+
+**Exception:**
+
+`NotificationService` intentionally interacts with Flet components to display notifications.
+
+---
+
+### 🗄️ Repository Layer
+
+**Location:** `data/`
+
+Responsibilities:
+
+- Database access
+- CRUD operations
+- Persistence logic
+
+Guidelines:
+
+- One repository per domain concern
+- No UI logic
+- No view imports
+- Keep database operations isolated to repositories
+
+---
+
+### 📄 Models and Validators
+
+**Locations:**
+
+```text
+models/
+validators/
+```
+
+Responsibilities:
+
+- Domain entities
+- Validation rules
+- Application data structures
+
+Guidelines:
+
+- Models represent application data
+- Validators enforce correctness before storage
+- Validate data before persisting whenever possible
+
+---
+
+## 🛠️ Development Guidelines
+
+### Follow Existing Architecture
+
+When implementing features:
+
+```text
+UI           → screens/
+Business     → services/
+Persistence  → data/
+Validation   → validators/
+Models       → models/
+```
+
+Avoid:
+
+- Business logic inside screens
+- Database access inside UI components
+- Circular imports
+- Global state
+
+---
+
+### Code Quality
+
+Please:
+
+- Use type hints where practical
+- Write descriptive docstrings
+- Keep functions focused and readable
+- Reuse existing services and repositories where possible
+- Follow existing naming conventions
+
+---
+
+## 🧩 Adding a New Screen
+
+When creating a new view:
+
+1. Create a file in `screens/`
+2. Return an `ft.View`
+3. Accept a `TypedPage` instance
+4. Access repositories and services through `page`
+5. Register navigation in `main.py`
+
+Example:
+
+```python
+def my_view(page: TypedPage) -> ft.View: ...
+```
+
+---
+
+## 🔔 Adding a New Service
 
 Services should:
 
-- Contain business logic only  
-- Never import UI components  
-- Be stateless where possible  
-- Use repositories for data access  
-- Include docstrings and type hints  
+- Encapsulate business logic
+- Avoid direct UI dependencies
+- Be testable in isolation
+- Use repositories for persistence
+- Include type hints and docstrings
+
+---
+
+## 🧪 Writing Tests
+
+Tests live inside:
+
+```text
+tests/
+```
+
+Please add tests when modifying:
+
+- Services
+- Validators
+- Models
+- Repository behaviour
+
+When possible:
+
+- Use small focused tests
+- Test edge cases
+- Test validation failures
+- Keep tests deterministic
+
+---
+
+## 🌱 Suggested Workflow
+
+Create a feature branch:
+
+```bash
+git checkout -b feature/my-feature
+```
+
+Commit with clear messages:
+
+```bash
+git commit -m "Add medication refill reminder logic"
+```
+
+Push your branch:
+
+```bash
+git push origin feature/my-feature
+```
+
+Open a Pull Request including:
+
+- A clear description
+- Screenshots (if UI changes)
+- Relevant testing notes
+- Architectural reasoning (if applicable)
 
 ---
 
 ## 🧹 Pull Request Checklist
 
-Before submitting a PR, ensure:
+Before submitting a Pull Request:
 
-- [ ] Code runs without errors  
-- [ ] No linter warnings for obvious issues  
-- [ ] Type hints are correct  
-- [ ] No business logic inside UI  
-- [ ] Validators are used where appropriate  
-- [ ] New files follow existing naming conventions  
-- [ ] PR description explains the change clearly  
+- [ ] Application runs successfully
+- [ ] `uv run pytest` passes
+- [ ] `uv run ruff check .` passes
+- [ ] New functionality has been tested
+- [ ] Type hints remain accurate
+- [ ] No business logic has been added to UI views
+- [ ] Existing architecture has been respected
+- [ ] Documentation has been updated where necessary
 
 ---
 
 ## 🤝 Code of Conduct
 
-Be respectful, constructive, and collaborative.  
-I welcome contributors of all experience levels.
+Please be respectful, constructive, and collaborative.
+
+Contributors of all experience levels are welcome.
 
 ---
 
 ## 📬 Need Help?
 
-If you're unsure where to start, feel free to open a **Discussion** or **Issue**.  
-I'd be happy to guide you through your first contribution.
+If you're unsure where to start, feel free to open an **Issue** or **Discussion** on GitHub.
+
+Questions, ideas, bug reports, and first-time contributions are always welcome.
+
+Happy coding! 🚀

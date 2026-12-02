@@ -5,6 +5,8 @@ from models.schedule import Schedule
 
 
 def test_medication_inherits_base_model():
+    """Verify medications inherit base model functionality."""
+
     m = Medication()
 
     # BaseModel fields should exist
@@ -14,6 +16,8 @@ def test_medication_inherits_base_model():
 
 
 def test_medication_defaults():
+    """Verify medications initialize with default values."""
+
     m = Medication()
 
     assert m.id == ""
@@ -26,6 +30,8 @@ def test_medication_defaults():
 
 
 def test_medication_schedule_is_independent_list():
+    """Verify medication schedules use independent list instances."""
+
     m1 = Medication()
     m2 = Medication()
 
@@ -36,6 +42,8 @@ def test_medication_schedule_is_independent_list():
 
 
 def test_medication_accepts_schedule_objects():
+    """Verify medications accept schedule objects."""
+
     s1 = Schedule(times=[time(9, 0)])
     s2 = Schedule(times=[time(21, 0)])
 
@@ -47,12 +55,16 @@ def test_medication_accepts_schedule_objects():
 
 
 def test_medication_can_be_archived():
+    """Verify medications can be marked as inactive."""
+
     m = Medication(is_active=False)
 
     assert m.is_active is False
 
 
 def test_medication_notes_field():
+    """Verify medication notes are stored correctly."""
+
     m = Medication(notes="Take with food")
 
     assert m.notes == "Take with food"

@@ -1,20 +1,14 @@
 import flet as ft
 
-# Core plotting library - used for charts, analytics and visualizations.
+# Core plotting library - used for charts, analytics and visualisations.
 import matplotlib
 
 matplotlib.use("Agg") # Use a non-GUI backend. Use Flet GUI only.
-
-# Pyplot interface that creates charts.
-# Used for serializing images/charts into text-safe Base64 form.
 import base64
-
-# Enables creating byte buffers for passing images to Flet.
 import io
 
 import matplotlib.pyplot as plt
 
-# Shared page interface for typed navigation.
 from ui_types.typed_page import TypedPage
 
 
@@ -26,7 +20,7 @@ def fig_to_image(fig) -> ft.Image:
     buf.seek(0)
     img_data = base64.b64encode(buf.read()).decode("utf-8")
     plt.close(fig)
-    return ft.Image(src_base64=img_data, expand=True) # type:ignore
+    return ft.Image(src_base64=img_data, expand=True)
 
 
 def build_intake_time_series(page: TypedPage) -> ft.Image:
@@ -67,7 +61,7 @@ def build_intake_time_series(page: TypedPage) -> ft.Image:
         ax.set_axis_off()
         return fig_to_image(fig)
     
-    for med_id, data in grouped.values():
+    for data in grouped.values():
         ax.plot(
             data["times"],
             data["amounts"],
@@ -98,7 +92,7 @@ def analytics_view(page: TypedPage) -> ft.View:
                 bgcolor=ft.Colors.RED,
                 leading=ft.IconButton(
                     icon=ft.Icons.ARROW_BACK,
-                    on_click=lambda _: page.show_dashboard(), #type:ignore
+                    on_click=lambda _: page.show_dashboard(),
                 ),
             ),
             ft.Container(

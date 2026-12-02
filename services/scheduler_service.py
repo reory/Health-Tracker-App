@@ -41,7 +41,7 @@ class SchedulerService:
             return
         # Set engine state to running.
         self.running = True
-        # Intialize daemon thread for schedule processing.
+        # Intialise daemon thread for schedule processing.
         self.thread = threading.Thread(target=self._run_loop, daemon=True)
         # Kicks off the schedule processing thread.
         self.thread.start()

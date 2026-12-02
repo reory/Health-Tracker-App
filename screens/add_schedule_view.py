@@ -1,4 +1,4 @@
-from datetime import datetime, time, timezone
+from datetime import UTC, datetime, time
 
 import flet as ft
 
@@ -15,7 +15,7 @@ def add_schedule_view(page, med_id: str) -> ft.View:
     frequency_field = ft.TextField(label="Frequency", value="daily")
     start_date_field = ft.TextField(
         label="Start Date (YYYY-MM-DD)",
-        value=datetime.now(timezone.utc).date.isoformat(),
+        value=datetime.now(UTC).date().isoformat(),
     )
     end_date_field = ft.TextField(label="End Date (optional)", value="")
 
@@ -44,7 +44,7 @@ def add_schedule_view(page, med_id: str) -> ft.View:
         start_dt = (
             datetime.fromisoformat(start_raw).date()
             if start_raw
-            else datetime.now(timezone.utc).date()
+            else datetime.now(UTC).date()
         )
 
         end_raw = (end_date_field.value or "").strip()
@@ -60,7 +60,7 @@ def add_schedule_view(page, med_id: str) -> ft.View:
             start_date=start_dt,
             end_date=end_dt,
             is_active=active_switch.value,
-            created_at=datetime.datetime.now(datetime.timezone.utc),
+            created_at=datetime.now(UTC),
         )
 
         page.schedule_repo.add(schedule_obj)

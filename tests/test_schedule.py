@@ -5,6 +5,8 @@ from models.schedule import Schedule
 
 
 def test_schedule_generates_unique_id():
+    """Verify schedules generate unique identifiers."""
+
     s1 = Schedule()
     s2 = Schedule()
 
@@ -14,6 +16,8 @@ def test_schedule_generates_unique_id():
 
 
 def test_schedule_defaults():
+    """Verify schedules initialize with default values."""
+
     s = Schedule()
 
     assert s.medication_id == ""
@@ -25,6 +29,8 @@ def test_schedule_defaults():
 
 
 def test_schedule_times_are_independent_lists():
+    """Verify schedule time lists are independent instances."""
+
     s1 = Schedule()
     s2 = Schedule()
 
@@ -34,6 +40,8 @@ def test_schedule_times_are_independent_lists():
 
 
 def test_schedule_days_of_week_are_independent_lists():
+    """Verify weekday lists are independent instances."""
+
     s1 = Schedule()
     s2 = Schedule()
 
@@ -43,6 +51,8 @@ def test_schedule_days_of_week_are_independent_lists():
 
 
 def test_schedule_accepts_times_and_days():
+    """Verify schedules accept times and weekday values."""
+
     t1 = time(9, 0)
     t2 = time(21, 30)
 
@@ -56,6 +66,8 @@ def test_schedule_accepts_times_and_days():
 
 
 def test_schedule_start_and_end_dates():
+    """Verify schedules store start and end dates."""
+
     start = date(2025, 1, 1)
     end = date(2025, 12, 31)
 
@@ -66,6 +78,8 @@ def test_schedule_start_and_end_dates():
 
 
 def test_schedule_created_at_timestamp():
+    """Verify schedules include a creation timestamp."""
+
     s = Schedule()
 
     assert isinstance(s.created_at, datetime)
